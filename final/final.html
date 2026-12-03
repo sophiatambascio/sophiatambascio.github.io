@@ -1,12 +1,123 @@
 <!DOCTYPE html>
-<html lang="en-US">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <title>Final Project</title>
-    <link rel="stylesheet" href="final.css">
-  </head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#BDE8FA">
+  <title>Catch the Digits</title>
 
-    <script src="final.js"></script>
-  </body>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="page">
+
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        Digit Drop
+      </div>
+      <div class="level-pill">PHONE NUMBER CHALLENGE</div>
+    </header>
+
+    <!-- Introduction -->
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Catch your phone number!</h1>
+      <p>Use the arrows to catch each digit in the right order.</p>
+    </section>
+
+    <!-- Phone Number Display -->
+    <section class="number-panel" aria-label="Phone number progress: ten empty digit spaces">
+
+      <div class="digit-group" aria-label="First three digits">
+        <span class="digit current" aria-label="Digit 1, current"> </span>
+        <span class="digit" aria-label="Digit 2"> </span>
+        <span class="digit" aria-label="Digit 3"> </span>
+      </div>
+
+      <span class="dash" aria-hidden="true"></span>
+
+      <div class="digit-group" aria-label="Next three digits">
+        <span class="digit" aria-label="Digit 4"> </span>
+        <span class="digit" aria-label="Digit 5"> </span>
+        <span class="digit" aria-label="Digit 6"> </span>
+      </div>
+
+      <span class="dash" aria-hidden="true"></span>
+
+      <div class="digit-group" aria-label="Last four digits">
+        <span class="digit" aria-label="Digit 7"> </span>
+        <span class="digit" aria-label="Digit 8"> </span>
+        <span class="digit" aria-label="Digit 9"> </span>
+        <span class="digit" aria-label="Digit 10"> </span>
+      </div>
+
+    </section>
+
+    <!-- Game Area -->
+    <section class="game" aria-label="Game play area">
+
+      <div class="game-label">Catch the next number</div>
+
+      <!-- Falling Numbers -->
+      <span class="falling-digit" aria-hidden="true">7</span>
+      <span class="falling-digit two" aria-hidden="true">2</span>
+      <span class="falling-digit three" aria-hidden="true">4</span>
+
+      <!-- Basket -->
+      <div class="basket-wrap">
+        <div class="basket" role="img" aria-label="Wicker basket"></div>
+        <div class="basket-caption">YOUR BASKET</div>
+      </div>
+
+    </section>
+
+    <!-- Controls -->
+    <nav class="controls" aria-label="Basket controls">
+
+      <button
+        id="left-button"
+        class="game-button arrow-button"
+        type="button"
+        aria-label="Move basket left">
+        ←
+      </button>
+
+      <button
+        class="game-button dump-button"
+        type="reset"
+        form="game-reset">
+        Dump basket
+      </button>
+
+      <button
+        id="right-button"
+        class="game-button arrow-button"
+        type="button"
+        aria-label="Move basket right">
+        →
+      </button>
+
+    </nav>
+
+    <form id="game-reset" hidden></form>
+
+    <!-- Instructions -->
+    <p class="hint">
+      <strong>Oops!</strong>
+      Catch a wrong digit? Dump your basket and try again.
+      Keep your eyes on the sky!
+    </p>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
 </html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worst Phone Number Input Design | Design System</title>
+
+    <style>
+        /* CSS Reset and Base Styles */
+        :root {
+            /* Color Palette - 5 Core Colors */
+            --color-primary: #0075B8;     /* Catch Blue - Buttons and Numbers */
+            --color-secondary: #BDE8FA;   /* Sky Blue - Main Background */
+            --color-accent: #78BF58;      /* Grass Green - Landscape */
+            --color-neutral: #754522;     /* Basket Brown - Text and Outlines */
+            --color-highlight: #FFFFFF;   /* Cloud White - Clouds and Inputs */
+
+            /* Supporting Colors */
+            --color-hover: #005A91;       /* Deep Blue - Hover States and Links */
+            --color-wicker: #B98350;      /* Wicker Tan - Basket Fill */
+
+            /* Derived Colors for Flexibility */
+            --color-background: var(--color-secondary);
+            --color-text-dark: var(--color-neutral);
+            --color-text-light: var(--color-highlight);
+
+            /* Typography */
+            --font-primary: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Nunito', sans-serif;
+
+            /* Spacing System */
+            --spacing-xs: 0.5rem;         /* 8px */
+            --spacing-sm: 1rem;           /* 16px */
+            --spacing-md: 1.5rem;         /* 24px */
+            --spacing-lg: 2rem;           /* 32px */
+            --spacing-xl: 3rem;           /* 48px */
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-secondary);
+            font-size: 1rem;
+            line-height: 1.5;
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+            padding: var(--spacing-xl);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        /* Typography Styles */
+        h1 {
+            font-family: var(--font-primary);
+            font-size: 1.953125rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-neutral);
+        }
+
+        h2 {
+            font-family: var(--font-primary);
+            font-size: 1.5625rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-neutral);
+        }
+
+        h3 {
+            font-family: var(--font-primary);
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-neutral);
+        }
+
+        .body-text {
+            font-family: var(--font-secondary);
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .small-text {
+            font-family: var(--font-secondary);
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--color-text-dark);
+        }
+
+        .falling-number {
+            font-family: var(--font-primary);
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Color Palette Section */
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .color-swatch {
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px solid var(--color-neutral);
+        }
+
+        /* Component Styles */
+        .button {
+            display: inline-block;
+            padding: var(--spacing-sm) var(--spacing-md);
+            background-color: var(--color-primary);
+            color: var(--color-text-light);
+            font-family: var(--font-primary);
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.2;
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            transition: background-color 0.15s ease, transform 0.15s;
+            border: 2px solid var(--color-highlight);
+            box-shadow: 0 4px 0 var(--color-hover);
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: var(--color-hover);
+        }
+
+        .button:active {
+            transform: translateY(4px);
+            background-color: var(--color-hover);
+            box-shadow: none;
+        }
+
+        .button:focus-visible {
+            outline: 3px solid var(--color-neutral);
+            outline-offset: 3px;
+        }
+
+        /* Arrow Buttons */
+        .arrow-button {
+            width: 64px;
+            height: 64px;
+            padding: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* Link Styles */
+        .link {
+            color: var(--color-hover);
+            text-decoration: underline;
+            transition: color 0.3s ease, text-decoration-color 0.3s;
+        }
+
+        .link:visited {
+            color: var(--color-neutral);
+        }
+
+        .link:hover {
+            color: var(--color-neutral);
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+        }
+
+        .link:focus-visible {
+            outline: 3px solid var(--color-neutral);
+            outline-offset: 3px;
+        }
+
+        /* Demonstration of Visited Link Color */
+        .visited-link {
+            color: var(--color-neutral);
+        }
+
+        /* Spacing Demonstration */
+        .spacing-demo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .spacing-block {
+            background-color: var(--color-primary);
+            height: 50px;
+        }
+
+        /* Interactive Component Layout */
+        .component-demo {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* Phone Number Boxes */
+        .phone-number {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .digit-box {
+            width: 48px;
+            height: 56px;
+            background-color: var(--color-highlight);
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+            border-radius: var(--radius-md);
+            font-family: var(--font-primary);
+            font-size: 2rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .digit-box:focus-visible {
+            outline: 3px solid var(--color-neutral);
+            outline-offset: 3px;
+        }
+
+        /* Current Digit Indicator */
+        .digit-box.current {
+            outline: 3px solid var(--color-neutral);
+            outline-offset: 3px;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 600px) {
+            body {
+                padding: var(--spacing-md);
+            }
+
+            .spacing-demo {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Reduced Motion Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .button, .link {
+                transition: none;
+            }
+        }
+
+    </style>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Worst Phone Number Input Design - Design System</h1>
+
+        <section>
+            <h2>Color Palette</h2>
+
+            <div class="color-palette">
+
+                <div class="color-swatch" style="background-color: var(--color-primary); color: var(--color-text-light);">
+                    <strong>Primary Color - Catch Blue</strong>
+                    <p>#0075B8</p>
+                    <small>Contrast Ratio: 4.96:1 (White)</small>
+                </div>
+
+                <div class="color-swatch" style="background-color: var(--color-secondary); color: var(--color-text-dark);">
+                    <strong>Secondary Color - Sky Blue</strong>
+                    <p>#BDE8FA</p>
+                    <small>Contrast Ratio: 6.11:1 (Brown)</small>
+                </div>
+
+                <div class="color-swatch" style="background-color: var(--color-accent); color: black;">
+                    <strong>Accent Color - Grass Green</strong>
+                    <p>#78BF58</p>
+                    <small>Contrast Ratio: 9.39:1 (Black)</small>
+                </div>
+
+                <div class="color-swatch" style="background-color: var(--color-neutral); color: var(--color-text-light);">
+                    <strong>Neutral Color - Basket Brown</strong>
+                    <p>#754522</p>
+                    <small>Contrast Ratio: 7.98:1 (White)</small>
+                </div>
+
+                <div class="color-swatch" style="background-color: var(--color-highlight); color: var(--color-text-dark);">
+                    <strong>Highlight Color - Cloud White</strong>
+                    <p>#FFFFFF</p>
+                    <small>Contrast Ratio: 7.98:1 (Brown)</small>
+                </div>
+
+            </div>
+
+            <h3>Supporting Colors</h3>
+
+            <div class="color-palette">
+
+                <div class="color-swatch" style="background-color: var(--color-hover); color: var(--color-text-light);">
+                    <strong>Deep Blue - Hover States</strong>
+                    <p>#005A91</p>
+                    <small>Contrast Ratio: 7.31:1 (White)</small>
+                </div>
+
+                <div class="color-swatch" style="background-color: var(--color-wicker); color: black;">
+                    <strong>Wicker Tan - Basket Fill</strong>
+                    <p>#B98350</p>
+                    <small>Contrast Ratio: 6.43:1 (Black)</small>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>Typography</h2>
+
+            <h1>Heading 1 - Fredoka</h1>
+
+            <h2>Heading 2 - Fredoka</h2>
+
+            <h3>Heading 3 - Fredoka</h3>
+
+            <p class="body-text">
+                Body Text - Using Nunito with a comfortable line height
+                and readable size.
+            </p>
+
+            <p class="small-text">
+                Small Text - Subtle and understated, perfect for
+                annotations and footnotes.
+            </p>
+
+            <h3 style="margin-top: var(--spacing-md);">
+                Falling Numbers - Fredoka
+            </h3>
+
+            <p class="falling-number">0 1 2 3 4 5 6 7 8 9</p>
+
+        </section>
+
+        <section>
+            <h2>Spacing System</h2>
+
+            <div class="spacing-demo">
+
+                <div class="spacing-block" style="width: var(--spacing-xs)"></div>
+
+                <div class="spacing-block" style="width: var(--spacing-sm)"></div>
+
+                <div class="spacing-block" style="width: var(--spacing-md)"></div>
+
+                <div class="spacing-block" style="width: var(--spacing-lg)"></div>
+
+                <div class="spacing-block" style="width: var(--spacing-xl)"></div>
+
+            </div>
+
+            <p>
+                Spacing blocks demonstrating size variations from XS to XL:
+                8px, 16px, 24px, 32px, and 48px.
+            </p>
+
+        </section>
+
+        <section>
+            <h2>Interactive Components</h2>
+
+            <h3>Buttons</h3>
+
+            <div class="component-demo">
+
+                <button type="button" class="button">
+                    Primary Button
+                </button>
+
+                <button type="button" class="button">
+                    Dump Basket
+                </button>
+
+            </div>
+
+            <h3>Arrow Buttons</h3>
+
+            <div class="component-demo">
+
+                <button type="button" class="button arrow-button" aria-label="Move basket left">
+                    &#8592;
+                </button>
+
+                <button type="button" class="button arrow-button" aria-label="Move basket right">
+                    &#8594;
+                </button>
+
+            </div>
+
+            <h3>Links</h3>
+
+            <div class="component-demo">
+
+                <a href="#standard-link" class="link" id="standard-link">
+                    Standard Link
+                </a>
+
+                <a href="#visited-link" class="link visited-link" id="visited-link">
+                    Visited Link
+                </a>
+
+            </div>
+
+            <h3>Phone Number Boxes</h3>
+
+            <div class="phone-number">
+
+                <input class="digit-box" type="text" value="3" aria-label="Digit 1" readonly>
+
+                <input class="digit-box" type="text" value="0" aria-label="Digit 2" readonly>
+
+                <input class="digit-box" type="text" value="3" aria-label="Digit 3" readonly>
+
+                <input class="digit-box current" type="text" aria-label="Digit 4" readonly>
+
+                <input class="digit-box" type="text" aria-label="Digit 5" readonly>
+
+                <input class="digit-box" type="text" aria-label="Digit 6" readonly>
+
+                <input class="digit-box" type="text" aria-label="Digit 7" readonly>
+
+                <input class="digit-box" type="text" aria-label="Digit 8" readonly>
+
+                <input class="digit-box" type="text" aria-label="Digit 9" readonly>
+
+                <input class="digit-box" type="text" aria-label="Digit 10" readonly>
+
+            </div>
+
+            <p class="small-text">
+                Catch the digits of your phone number in the correct order.
+                Dump your basket if you catch the wrong number!
+            </p>
+
+        </section>
+
+    </div>
+</body>
+</html>

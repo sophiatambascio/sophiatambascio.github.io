@@ -1,0 +1,636 @@
+/* =================================
+   COLOR VARIABLES & SPACING
+================================= */
+
+:root {
+  --catch-blue: #0075B8;
+  --deep-blue: #005A91;
+  --sky-blue: #BDE8FA;
+  --grass-green: #78BF58;
+  --basket-brown: #754522;
+  --wicker-tan: #B98350;
+  --cloud-white: #FFFFFF;
+
+  --space-xs: 8px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 32px;
+  --space-xl: 48px;
+}
+
+/* =================================
+   GENERAL STYLES
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  color: var(--basket-brown);
+  background: var(--sky-blue);
+
+  font-family: "Nunito", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* =================================
+   MAIN PAGE LAYOUT
+================================= */
+
+.page {
+  width: min(100% - 32px, 1120px);
+  min-height: 100vh;
+
+  margin-inline: auto;
+  padding: 24px 0 32px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-family: "Fredoka", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  color: white;
+  background: var(--catch-blue);
+
+  border: 2px solid white;
+  border-radius: 13px;
+
+  box-shadow: 0 3px 0 var(--deep-blue);
+
+  font-size: 22px;
+}
+
+.level-pill {
+  padding: 7px 13px;
+
+  background: rgba(255,255,255,.7);
+  border: 2px solid rgba(0,117,184,.25);
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* =================================
+   INTRODUCTION
+================================= */
+
+.intro {
+  text-align: center;
+  margin: 0 auto 24px;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 6px;
+
+  font: 700 32px/1.2 "Fredoka", sans-serif;
+  letter-spacing: .1px;
+}
+
+.intro p {
+  margin-bottom: 0;
+}
+
+/* =================================
+   PHONE NUMBER DISPLAY
+================================= */
+
+.number-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  padding: 18px 20px;
+
+  background: rgba(255,255,255,.55);
+  border: 2px solid rgba(0,117,184,.18);
+  border-radius: 22px;
+
+  box-shadow: 0 5px 0 rgba(117,69,34,.10);
+}
+
+.digit-group {
+  display: flex;
+  gap: 8px;
+}
+
+.digit {
+  width: 48px;
+  height: 56px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--catch-blue);
+  background: var(--cloud-white);
+
+  border: 2px solid var(--catch-blue);
+
+  border-radius:
+    13px 13px 11px 11px /
+    17px 17px 10px 10px;
+
+  font: 600 32px/1 "Fredoka", sans-serif;
+
+  box-shadow: inset 0 -3px 0 rgba(0,117,184,.08);
+}
+
+/* Current digit indicator */
+
+.digit.current {
+  outline: 3px solid var(--basket-brown);
+  outline-offset: 2px;
+}
+
+/* Phone number dashes */
+
+.dash {
+  width: 10px;
+  height: 3px;
+
+  align-self: center;
+
+  border-radius: 99px;
+  background: var(--catch-blue);
+
+  flex: 0 0 10px;
+}
+
+/* =================================
+   GAME AREA / SKY
+================================= */
+
+.game {
+  position: relative;
+  isolation: isolate;
+
+  flex: 1;
+  min-height: 390px;
+
+  margin-top: 24px;
+
+  overflow: hidden;
+
+  border: 3px solid rgba(117,69,34,.22);
+  border-radius: 28px;
+
+  background:
+    radial-gradient(
+      ellipse at 18% 17%,
+      rgba(255,255,255,.95) 0 7%,
+      transparent 7.5%
+    ),
+    radial-gradient(
+      ellipse at 24% 17%,
+      rgba(255,255,255,.95) 0 9%,
+      transparent 9.5%
+    ),
+    radial-gradient(
+      ellipse at 30% 17%,
+      rgba(255,255,255,.95) 0 6%,
+      transparent 6.5%
+    ),
+    radial-gradient(
+      ellipse at 75% 31%,
+      rgba(255,255,255,.75) 0 6%,
+      transparent 6.5%
+    ),
+    linear-gradient(
+      to bottom,
+      #BDE8FA 0%,
+      #D9F3FC 76%,
+      #78BF58 76%,
+      #78BF58 100%
+    );
+}
+
+/* =================================
+   GAME LABEL
+================================= */
+
+.game-label {
+  position: absolute;
+
+  top: 16px;
+  left: 20px;
+  z-index: 2;
+
+  padding: 6px 12px;
+
+  border-radius: 999px;
+  background: rgba(255,255,255,.72);
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* =================================
+   FALLING NUMBERS
+================================= */
+
+.falling-digit {
+  position: absolute;
+  z-index: 1;
+
+  top: 76px;
+  left: 21%;
+
+  color: var(--catch-blue);
+
+  font: 700 48px/1 "Fredoka", sans-serif;
+
+  text-shadow:
+    0 2px white,
+    2px 0 white,
+    -2px 0 white,
+    0 -2px white;
+
+  animation: fall 5s linear infinite;
+}
+
+.falling-digit.two {
+  left: 48%;
+  top: 8px;
+
+  animation-delay: -2.3s;
+  font-size: 42px;
+}
+
+.falling-digit.three {
+  left: 76%;
+  top: 36px;
+
+  animation-delay: -3.8s;
+  font-size: 45px;
+}
+
+/* Falling animation */
+
+@keyframes fall {
+  from {
+    transform: translateY(-25px) rotate(-8deg);
+  }
+
+  to {
+    transform: translateY(330px) rotate(12deg);
+  }
+}
+
+/* =================================
+   BASKET
+================================= */
+
+.basket-wrap {
+  position: absolute;
+  z-index: 3;
+
+  left: 50%;
+  bottom: 24px;
+
+  transform: translateX(-50%);
+
+  width: 164px;
+  text-align: center;
+}
+
+.basket {
+  position: relative;
+
+  height: 92px;
+  margin: 0 auto;
+
+  overflow: hidden;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 14px,
+      rgba(117,69,34,.5) 14px 18px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--wicker-tan) 0 18px,
+      #A86F40 18px 22px
+    );
+
+  border: 5px solid var(--basket-brown);
+  border-top-width: 8px;
+
+  border-radius: 9px 9px 24px 24px;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    88% 100%,
+    12% 100%
+  );
+
+  box-shadow: 0 7px 0 rgba(117,69,34,.18);
+}
+
+/* Basket weaving */
+
+.basket::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 37px,
+      rgba(117,69,34,.65) 37px 41px
+    );
+}
+
+.basket-caption {
+  margin-top: 7px;
+
+  color: var(--basket-brown);
+
+  font: 600 13px/1.2 "Fredoka", sans-serif;
+}
+
+/* =================================
+   BUTTON CONTROLS
+================================= */
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+
+  margin-top: 20px;
+}
+
+.game-button {
+  min-height: 64px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 14px 22px;
+
+  color: white;
+  background: var(--catch-blue);
+
+  border: 2px solid white;
+  border-radius: 12px;
+
+  box-shadow: 0 4px 0 var(--deep-blue);
+
+  cursor: pointer;
+  text-decoration: none;
+
+  font: 600 20px/1.1 "Fredoka", sans-serif;
+
+  transition:
+    background-color .15s ease,
+    transform .15s ease,
+    box-shadow .15s ease;
+}
+
+/* Hover */
+
+.game-button:hover {
+  background: var(--deep-blue);
+}
+
+/* Pressed */
+
+.game-button:active {
+  background: var(--deep-blue);
+  box-shadow: none;
+  transform: translateY(4px);
+}
+
+/* Keyboard focus */
+
+.game-button:focus-visible {
+  outline: 4px solid var(--basket-brown);
+  outline-offset: 4px;
+}
+
+/* Arrow buttons */
+
+.arrow-button {
+  width: 64px;
+  height: 64px;
+
+  padding: 0;
+
+  font-size: 32px;
+}
+
+/* Dump button */
+
+.dump-button {
+  min-width: 144px;
+}
+
+/* =================================
+   INSTRUCTIONS
+================================= */
+
+.hint {
+  max-width: 620px;
+
+  margin: 18px auto 0;
+
+  text-align: center;
+  font-size: 13px;
+}
+
+.hint strong {
+  font-weight: 800;
+}
+
+/* =================================
+   LAPTOP RESPONSIVENESS
+================================= */
+
+@media (min-width: 800px) {
+
+  .page {
+    padding-top: 32px;
+  }
+
+  .intro {
+    margin-bottom: 28px;
+  }
+
+  .number-panel {
+    padding: 20px 28px;
+    gap: 13px;
+  }
+
+  .game {
+    min-height: 440px;
+    margin-top: 28px;
+  }
+
+  .basket-wrap {
+    bottom: 28px;
+  }
+
+  .controls {
+    margin-top: 24px;
+  }
+
+}
+
+/* =================================
+   PHONE RESPONSIVENESS
+================================= */
+
+@media (max-width: 460px) {
+
+  .page {
+    width: min(100% - 20px, 1120px);
+    padding-top: 16px;
+  }
+
+  .topbar {
+    margin-bottom: 18px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+
+  .intro {
+    margin-bottom: 20px;
+  }
+
+  .number-panel {
+    gap: 6px;
+    padding: 14px 8px;
+    border-radius: 17px;
+  }
+
+  .digit-group {
+    gap: 5px;
+  }
+
+  .digit {
+    width: clamp(27px, 8.2vw, 38px);
+    height: 48px;
+
+    font-size: 27px;
+
+    border-radius:
+      10px 10px 8px 8px /
+      14px 14px 8px 8px;
+  }
+
+  .dash {
+    width: 7px;
+    flex-basis: 7px;
+  }
+
+  .game {
+    min-height: 350px;
+    margin-top: 18px;
+    border-radius: 22px;
+  }
+
+  .falling-digit {
+    font-size: 43px;
+  }
+
+  .basket-wrap {
+    bottom: 18px;
+  }
+
+  .controls {
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .arrow-button {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+  }
+
+  .dump-button {
+    min-width: 126px;
+    padding-inline: 14px;
+    font-size: 18px;
+  }
+
+  .hint {
+    margin-top: 14px;
+  }
+
+}
+
+/* =================================
+   ACCESSIBILITY: REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
