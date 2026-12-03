@@ -76,14 +76,20 @@ function moveDigit() {
 
     if (digitY > game.clientHeight) {
      digitY = 0;
-     fallingDigit.textContent = getRandomDigit();
-
-     let randomX = Math.floor(Math.random() * 80) +10;
-     fallingDigit.style.left = randomX + "%";
+      resetDigit();
     }
 
     fallingDigit.style.top = digitY + "px";
     checkCollision();
+}
+
+function resetDigit() {
+    digitY = 0;
+    fallingDigit.textContent = getRandomDigit();
+    let randomX = Math.floor(Math.random() *80 + 10);
+
+    fallingDigit.style.left = randomX + "%";
+    fallingDigit.style.top = digitY + "px";
 }
 
 // Collision Detection --------------------------------------------------------
@@ -107,7 +113,8 @@ function checkCollision() {
      digitLeft <= basketRight
     ) {
      
-     console.log("Number caught");
+     catchDigit(fallingDigit.textContent);
+     resetDigit();
     }
 }
 

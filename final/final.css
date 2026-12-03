@@ -296,7 +296,6 @@ h1 {
   left: 48%;
   top: 8px;
 
-  animation-delay: -2.3s;
   font-size: 42px;
 }
 
@@ -304,20 +303,7 @@ h1 {
   left: 76%;
   top: 36px;
 
-  animation-delay: -3.8s;
   font-size: 45px;
-}
-
-/* Falling animation */
-
-@keyframes fall {
-  from {
-    transform: translateY(-25px) rotate(-8deg);
-  }
-
-  to {
-    transform: translateY(330px) rotate(12deg);
-  }
 }
 
 /* =================================
@@ -477,23 +463,6 @@ h1 {
 }
 
 /* =================================
-   INSTRUCTIONS
-================================= */
-
-.hint {
-  max-width: 620px;
-
-  margin: 18px auto 0;
-
-  text-align: center;
-  font-size: 13px;
-}
-
-.hint strong {
-  font-weight: 800;
-}
-
-/* =================================
    LAPTOP RESPONSIVENESS
 ================================= */
 
@@ -609,10 +578,6 @@ h1 {
     min-width: 126px;
     padding-inline: 14px;
     font-size: 18px;
-  }
-
-  .hint {
-    margin-top: 14px;
   }
 
 }
