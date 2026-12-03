@@ -12,25 +12,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="final.css">
 </head>
 
 <body>
   <main class="page">
 
-    <!-- Header -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">✦</span>
-        Digit Drop
-      </div>
-      <div class="level-pill">PHONE NUMBER CHALLENGE</div>
-    </header>
-
     <!-- Introduction -->
     <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">Catch your phone number!</h1>
-      <p>Use the arrows to catch each digit in the right order.</p>
+      <h1 id="page-title">Enter Your Phone Number</h1>
+      <p>Use the arrows to catch each digit in the right order</p>
     </section>
 
     <!-- Phone Number Display -->
@@ -64,8 +55,6 @@
     <!-- Game Area -->
     <section class="game" aria-label="Game play area">
 
-      <div class="game-label">Catch the next number</div>
-
       <!-- Falling Numbers -->
       <span class="falling-digit" aria-hidden="true">7</span>
       <span class="falling-digit two" aria-hidden="true">2</span>
@@ -94,7 +83,7 @@
         class="game-button dump-button"
         type="reset"
         form="game-reset">
-        Dump basket
+        Dump Basket
       </button>
 
       <button
@@ -108,16 +97,8 @@
     </nav>
 
     <form id="game-reset" hidden></form>
-
-    <!-- Instructions -->
-    <p class="hint">
-      <strong>Oops!</strong>
-      Catch a wrong digit? Dump your basket and try again.
-      Keep your eyes on the sky!
-    </p>
-
   </main>
 
-  <script src="script.js"></script>
+  <script src="final.js"></script>
 </body>
 </html>
