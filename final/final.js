@@ -15,7 +15,9 @@ let basketPosition = 50;
 let moveAmount = 5;
 let currentDigit = 0;
 let digitY = 0;
-let fallSpeed = 2;
+let baseFallSpeed = 2;
+let fallSpeed = baseFallSpeed;
+let speedIncrease = 0.3;
 
 // Basket Mechanics ----------------------------------------------------------
 
@@ -39,6 +41,19 @@ function moveRight() {
     basket.style.left = basketPosition + "%";
 }
 
+function keyboardControls(event) {
+
+    if (event.key == "ArrowLeft") {
+     event.preventDefault();
+     moveLeft();
+    }
+
+    else if (event.key == "ArrowRight") {
+     event.preventDefault();
+     moveRight();
+    }
+}
+
 // Phone Number Input --------------------------------------------------------
 
 function catchDigit(number) {
@@ -47,6 +62,7 @@ function catchDigit(number) {
      digitBoxes[currentDigit].classList.remove("current");
      
      currentDigit = currentDigit + 1;
+     increaseFallSpeed();
 
         if (currentDigit < 10) {
          digitBoxes[currentDigit].classList.add("current");
@@ -62,6 +78,8 @@ function dumpBasket () {
 
     currentDigit = 0;
     digitBoxes[0].classList.add("current");
+
+    fallSpeed = baseFallSpeed;
 }
 
 // Falling Digits ------------------------------------------------------------
@@ -90,6 +108,10 @@ function resetDigit() {
 
     fallingDigit.style.left = randomX + "%";
     fallingDigit.style.top = digitY + "px";
+}
+
+function increaseFallSpeed() {
+    fallSpeed = fallSpeed + speedIncrease;      
 }
 
 // Collision Detection --------------------------------------------------------
@@ -123,6 +145,7 @@ function checkCollision() {
 leftButton.addEventListener("click", moveLeft);
 rightButton.addEventListener("click", moveRight);
 dumpButton.addEventListener("click", dumpBasket);
+document.addEventListener("keydown", keyboardControls);
 
 // Timer ----------------------------------------------------------------------
 
