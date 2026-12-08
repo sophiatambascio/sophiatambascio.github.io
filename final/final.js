@@ -3,6 +3,11 @@
 const leftButton = document.getElementById("left-button");
 const rightButton = document.getElementById("right-button");
 const dumpButton = document.getElementById("dump-button");
+const submitButton = document.getElementById("submit-button");
+const inputPage = document.getElementById("input-page");
+const successPage = document.getElementById("success-page");
+const submittedNumber = document.getElementById("submitted-number");
+const restartButton = document.getElementById("restart-button");
 
 const basket = document.querySelector(".basket-wrap");
 const game = document.querySelector(".game");
@@ -48,16 +53,30 @@ function updateBasketPosition() {
 }
 
 function moveLeft() {
+
+    if (numberComplete == true) {
+        return;
+    }
+
     basketPosition = basketPosition - moveAmount;
     updateBasketPosition();
 }
 
 function moveRight() {
+
+    if (numberComplete == true) {
+        return;
+    }
+
     basketPosition = basketPosition + moveAmount;
     updateBasketPosition();
 }
 
 function keyboardControls(event) {
+
+    if (numberComplete == true) {
+        return;
+    }
 
     if (event.key == "ArrowLeft") {
      event.preventDefault();
@@ -73,7 +92,7 @@ function keyboardControls(event) {
 // Phone Number Input --------------------------------------------------------
 
 function catchDigit(number) {
-    if (currentDigit < 10) {
+    if (currentDigit < 10) {   
      digitBoxes[currentDigit].textContent = number;
      digitBoxes[currentDigit].classList.remove("current");
      
@@ -82,6 +101,12 @@ function catchDigit(number) {
 
         if (currentDigit < 10) {
          digitBoxes[currentDigit].classList.add("current");
+        }
+
+        else {
+            numberComplete = true;
+            instructions.textContent = "Phone number complete!";
+            submitButton.disabled = false;
         }
     }
 }
@@ -96,6 +121,51 @@ function dumpBasket () {
     digitBoxes[0].classList.add("current");
 
     fallSpeed = baseFallSpeed;
+
+    numberComplete = false;
+
+    instructions.textContent = "Use the arrows to catch each digit in the right order";
+    submitButton.disabled = true;
+}
+
+function restartProgram() {
+    successPage.hidden = true;
+    inputPage.hidden = false;
+    dumpBasket();
+
+    submittedNumber.textContent = "";
+    basketPosition = 50;
+    updateBasketPosition();
+
+    setupDigits();
+    leftButton.focus();
+}
+
+function getPhoneNumber() {
+    
+    let phoneNumber = "";
+
+    for (let i = 0; i < digitBoxes.length; i++) {
+        if (i == 3 || i == 6) {
+            phoneNumber = phoneNumber + "-";
+        }
+
+     phoneNumber = phoneNumber + digitBoxes[i].textContent;
+
+    }
+
+    return phoneNumber;    
+}
+
+function submitNumber() {
+    if (numberComplete == true) {
+        submittedNumber.textContent = getPhoneNumber();
+        
+        inputPage.hidden = true;
+        successPage.hidden = false;
+
+        restartButton.focus();
+    }
 }
 
 // Falling Digits ------------------------------------------------------------
@@ -106,7 +176,15 @@ function getRandomDigit() {
 }
 
 function moveDigits() {
+    if (numberComplete == true) {
+      return;  
+    }
+
    for (let i = 0; i < fallingDigits.length; i++) {
+
+    if (numberComplete == true) {
+        return;
+    }
    
     digitY[i] = digitY[i] + fallSpeed + digitSpeed[i];
 
@@ -175,6 +253,8 @@ rightButton.addEventListener("click", moveRight);
 dumpButton.addEventListener("click", dumpBasket);
 document.addEventListener("keydown", keyboardControls);
 window.addEventListener("resize", updateBasketPosition);
+submitButton.addEventListener("click", submitNumber);
+restartButton.addEventListener("click", restartProgram);
 
 // Setup & Timer --------------------------------------------------------------
 

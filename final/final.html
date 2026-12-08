@@ -16,7 +16,7 @@
 </head>
 
 <body>
-  <main class="page">
+  <main class="page" id="input-page">
 
     <!-- Introduction -->
     <section class="intro" aria-labelledby="page-title">
@@ -84,7 +84,7 @@
       <button
       id="dump-button"
         class="game-button dump-button"
-        form="game-reset">
+        type="button">
         Dump Basket
       </button>
 
@@ -98,8 +98,45 @@
 
     </nav>
 
-  </main>
+  <!-- Phone Number Submission -->
+  <div class="submit-controls">
 
-  <script src="final.js"></script>
+    <button
+      id="submit-button"
+      class="game-button submit-button"
+      type="button"
+      disabled>
+      Submit
+    </button>
+  </div>
+
+ </main>
+
+ <!-- Successful Submission Screen -->
+
+<section class="success-page" id="success-page" hidden>
+
+  <div class="success-card">
+
+    <div class="success-icon">✓</div>
+
+    <h1>Submitted Successfully!</h1>
+
+    <p>Your phone number has been submitted.</p>
+
+    <p id="submitted-number"></p>
+
+    <button
+      id="restart-button"
+      class="game-button"
+      type="button">
+      Enter Another Number
+    </button>
+
+  </div>
+
+</section>
+
+ <script src="final.js"></script>
 </body>
 </html>

@@ -158,10 +158,12 @@ h1 {
 .digit-group {
   display: flex;
   gap: 8px;
+  min-width: 0;
 }
 
 .digit {
   width: 48px;
+  min-width: 0;
   height: 56px;
 
   display: grid;
@@ -440,6 +442,78 @@ h1 {
 
 .dump-button {
   min-width: 144px;
+}
+
+/* Submit Button */
+
+.submit-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.submit-button {
+  min-width: 180px;
+}
+
+/* Disabled Button */
+
+.game-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  background: var(--catch-blue);
+}
+
+/* =================================
+   SUCCESSFUL SUBMISSION SCREEN
+================================= */
+
+[hidden] {
+  display: none !important;
+}
+
+.success-page {
+  min-height: 100vh;
+  padding: 24px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.success-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 32px;
+
+  text-align: center;
+
+  background: rgba(255,255,255,.65);
+  border: 2px solid rgba(0,117,184,.18);
+  border-radius: 24px;
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+
+  margin: 0 auto 20px;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--grass-green);
+  color: white;
+  border-radius: 50%;
+
+  font-size: 36px;
+}
+
+#submitted-number {
+  color: var(--catch-blue);
+  font: 600 28px "Fredoka", sans-serif;
 }
 
 /* =================================
