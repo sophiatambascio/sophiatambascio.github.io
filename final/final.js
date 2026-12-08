@@ -6,39 +6,55 @@ const dumpButton = document.getElementById("dump-button");
 
 const basket = document.querySelector(".basket-wrap");
 const game = document.querySelector(".game");
+const instructions = document.querySelector(".intro p");
 const digitBoxes = document.querySelectorAll(".digit");
-const fallingDigit = document.querySelector(".falling-digit");
+const fallingDigits = document.querySelectorAll(".falling-digit");
 
 // Variables -------------------------------------------------------------
 
 let basketPosition = 50;
 let moveAmount = 5;
 let currentDigit = 0;
-let digitY = 0;
 let baseFallSpeed = 2;
-let fallSpeed = baseFallSpeed;
 let speedIncrease = 0.3;
+
+let fallSpeed = baseFallSpeed;
+let numberComplete = false;
+
+let digitY = [];
+let digitSpeed = [];
 
 // Basket Mechanics ----------------------------------------------------------
 
-function moveLeft() {
-    basketPosition = basketPosition - moveAmount;
+function updateBasketPosition() {
+    if (game.clientWidth == 0) {
+        return;
+    }
 
-    if (basketPosition < 20) {
-     basketPosition = 20;
+    let halfBasketWidth = (basket.offsetWidth / 2) / game.clientWidth * 100;
+
+    let minPosition = halfBasketWidth;
+    let maxPosition = 100 - halfBasketWidth;
+
+    if (basketPosition < minPosition) {
+        basketPosition = minPosition;
+    }
+
+    if (basketPosition > maxPosition) {
+        basketPosition = maxPosition;
     }
 
     basket.style.left = basketPosition + "%";
 }
 
+function moveLeft() {
+    basketPosition = basketPosition - moveAmount;
+    updateBasketPosition();
+}
+
 function moveRight() {
     basketPosition = basketPosition + moveAmount;
-
-    if (basketPosition > 80) {
-     basketPosition = 80;
-    }
-
-    basket.style.left = basketPosition + "%";
+    updateBasketPosition();
 }
 
 function keyboardControls(event) {
@@ -89,25 +105,37 @@ function getRandomDigit() {
     return randomNumber;
 }
 
-function moveDigit() {
-    digitY = digitY + fallSpeed;
+function moveDigits() {
+   for (let i = 0; i < fallingDigits.length; i++) {
+   
+    digitY[i] = digitY[i] + fallSpeed + digitSpeed[i];
 
-    if (digitY > game.clientHeight) {
-     digitY = 0;
-      resetDigit();
+    if (digitY[i] > game.clientHeight) {
+      resetDigit(i);
     }
 
-    fallingDigit.style.top = digitY + "px";
-    checkCollision();
+    fallingDigits[i].style.top = digitY[i] + "px";
+    checkCollision(i);
+  }
 }
 
-function resetDigit() {
-    digitY = 0;
-    fallingDigit.textContent = getRandomDigit();
-    let randomX = Math.floor(Math.random() *80 + 10);
+function resetDigit(index) {
+    digitY[index] = 0;
+    fallingDigits[index].textContent = getRandomDigit();
+    let randomX = Math.floor(Math.random() * 80) + 5;
+    digitSpeed[index] = Math.random() * 0.8;
 
-    fallingDigit.style.left = randomX + "%";
-    fallingDigit.style.top = digitY + "px";
+    fallingDigits[index].style.left = randomX + "%";
+    fallingDigits[index].style.top = digitY[index] + "px";
+}
+
+function setupDigits() {
+    for (let i = 0; i < fallingDigits.length; i++) {
+        resetDigit(i);
+
+        digitY[i] = i * -80;
+        fallingDigits[i].style.top = digitY[i] + "px";
+    }
 }
 
 function increaseFallSpeed() {
@@ -116,11 +144,11 @@ function increaseFallSpeed() {
 
 // Collision Detection --------------------------------------------------------
 
-function checkCollision() {
-    let digitLeft = fallingDigit.offsetLeft;
-    let digitRight = digitLeft + fallingDigit.offsetWidth;
-    let digitTop = fallingDigit.offsetTop;
-    let digitBottom = digitTop + fallingDigit.offsetHeight;
+function checkCollision(index) {
+    let digitLeft = fallingDigits[index].offsetLeft;
+    let digitRight = digitLeft + fallingDigits[index].offsetWidth;
+    let digitTop = fallingDigits[index].offsetTop;
+    let digitBottom = digitTop + fallingDigits[index].offsetHeight;
 
     let basketLeft = basket.offsetLeft - basket.offsetWidth / 2;
     let basketRight = basketLeft + basket.offsetWidth;
@@ -135,8 +163,8 @@ function checkCollision() {
      digitLeft <= basketRight
     ) {
      
-     catchDigit(fallingDigit.textContent);
-     resetDigit();
+     catchDigit(fallingDigits[index].textContent);
+     resetDigit(index);
     }
 }
 
@@ -146,7 +174,9 @@ leftButton.addEventListener("click", moveLeft);
 rightButton.addEventListener("click", moveRight);
 dumpButton.addEventListener("click", dumpBasket);
 document.addEventListener("keydown", keyboardControls);
+window.addEventListener("resize", updateBasketPosition);
 
-// Timer ----------------------------------------------------------------------
+// Setup & Timer --------------------------------------------------------------
 
-setInterval(moveDigit, 20);
+setupDigits();
+setInterval(moveDigits, 20);

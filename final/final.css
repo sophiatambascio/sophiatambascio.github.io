@@ -278,32 +278,18 @@ h1 {
   position: absolute;
   z-index: 1;
 
-  top: 76px;
-  left: 21%;
+  top: 0;
+  left: 0;
 
   color: var(--catch-blue);
 
-  font: 700 48px/1 "Fredoka", sans-serif;
+  font: 700 40px/1 "Fredoka", sans-serif;
 
   text-shadow:
     0 2px white,
     2px 0 white,
     -2px 0 white,
     0 -2px white;
-}
-
-.falling-digit.two {
-  left: 48%;
-  top: 8px;
-
-  font-size: 42px;
-}
-
-.falling-digit.three {
-  left: 76%;
-  top: 36px;
-
-  font-size: 45px;
 }
 
 /* =================================
@@ -319,14 +305,16 @@ h1 {
 
   transform: translateX(-50%);
 
-  width: 164px;
-  text-align: center;
+  width: 12%;
+  min-width: 50px;
+  max-width: 110px;
 }
 
 .basket {
   position: relative;
 
-  height: 92px;
+  width: 100%;
+  aspect-ratio: 1.8 / 1;
   margin: 0 auto;
 
   overflow: hidden;
@@ -372,14 +360,6 @@ h1 {
       transparent 0 37px,
       rgba(117,69,34,.65) 37px 41px
     );
-}
-
-.basket-caption {
-  margin-top: 7px;
-
-  color: var(--basket-brown);
-
-  font: 600 13px/1.2 "Fredoka", sans-serif;
 }
 
 /* =================================
@@ -556,7 +536,7 @@ h1 {
   }
 
   .falling-digit {
-    font-size: 43px;
+    font-size: 32px;
   }
 
   .basket-wrap {
